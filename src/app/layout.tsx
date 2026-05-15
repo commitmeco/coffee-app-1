@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import { DiaryProvider } from "@/components/DiaryProvider";
 import { CartProvider } from "@/components/CartProvider";
+import { TasteProfileProvider } from "@/components/TasteProfileProvider";
+import DiaryAnchorBridge from "@/components/DiaryAnchorBridge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BaristaChat from "@/components/BaristaChat";
@@ -36,14 +38,17 @@ export default function RootLayout({
         <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
       </head>
       <body className="min-h-screen flex flex-col font-sans antialiased">
-        <DiaryProvider>
-          <CartProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <BaristaChat />
-          </CartProvider>
-        </DiaryProvider>
+        <TasteProfileProvider>
+          <DiaryProvider>
+            <CartProvider>
+              <DiaryAnchorBridge />
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <BaristaChat />
+            </CartProvider>
+          </DiaryProvider>
+        </TasteProfileProvider>
       </body>
     </html>
   );
